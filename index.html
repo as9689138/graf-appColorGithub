@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RGB → HEX (Bootstrap)</title>
+
+  <!-- Bootstrap CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Tu CSS -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-light">
+
+  <div class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-lg-8">
+        
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+
+            <h1 class="h3 mb-1 app-title">RGB → HEX</h1>
+            <p class="app-subtitle mb-4">
+              Ajusta sliders, escribe valores (0–255) o elige un color. Todo se sincroniza al instante.
+            </p>
+
+            <!-- Color Picker -->
+            <div class="mb-4">
+              <label for="colorPicker" class="form-label">Color Picker</label>
+                <div class="d-flex align-items-center gap-3">
+                  <input type="color" class="form-control form-control-color" id="colorPicker" value="#000000" title="Elige un color">
+                  <div class="small text-secondary">
+                    Selecciona un color y se actualizarán los valores RGB.
+                  </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+
+              <!-- Controles -->
+              <div class="col-12 col-md-7">
+
+                <!-- Rojo -->
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <label for="rRange" class="form-label mb-0">Rojo (R)</label>
+
+                    <div class="d-flex align-items-center gap-2">
+                      <input type="number" class="form-control form-control-sm rgb-input" id="rInput"
+                            min="0" max="255" value="0" />
+                      <span class="badge text-bg-danger" id="rValue">0</span>
+                    </div>
+                  </div>
+                  <input type="range" class="form-range" id="rRange" min="0" max="255" value="0">
+                </div>
+
+                <!-- Verde -->
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <label for="gRange" class="form-label mb-0">Verde (G)</label>
+
+                    <div class="d-flex align-items-center gap-2">
+                      <input type="number" class="form-control form-control-sm rgb-input" id="gInput"
+                            min="0" max="255" value="0" />
+                      <span class="badge text-bg-success" id="gValue">0</span>
+                    </div>
+                  </div>
+                  <input type="range" class="form-range" id="gRange" min="0" max="255" value="0">
+                </div>
+
+                <!-- Azul -->
+                <div class="mb-3">
+                  <div class="d-flex justify-content-between align-items-center">
+                    <label for="bRange" class="form-label mb-0">Azul (B)</label>
+
+                    <div class="d-flex align-items-center gap-2">
+                      <input type="number" class="form-control form-control-sm rgb-input" id="bInput"
+                            min="0" max="255" value="0" />
+                      <span class="badge text-bg-primary" id="bValue">0</span>
+                    </div>
+                  </div>
+                  <input type="range" class="form-range" id="bRange" min="0" max="255" value="0">
+                </div>
+
+                <div class="mt-4">
+                  <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <div class="info-pill">
+                      <div class="label">RGB</div>
+                      <div class="value" id="rgbText">rgb(0, 0, 0)</div>
+                    </div>
+
+                    <div class="info-pill">
+                      <div class="label">HEX</div>
+                      <div class="value" id="hexText">#000000</div>
+                    </div>
+
+                    <button class="btn btn-outline-secondary ms-auto" id="copyBtn" type="button">
+                      Copiar HEX
+                    </button>
+                  </div>
+
+                  <div class="form-text mt-2" id="copyMsg" aria-live="polite"></div>
+                </div>
+
+              </div>
+
+              <!-- Vista del color -->
+              <div class="col-12 col-md-5">
+                <div class="preview-wrapper">
+                  <div class="color-preview" id="colorBox" role="img" aria-label="Vista del color"></div>
+                  <div class="text-center text-secondary small mt-2">
+                    Vista previa
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="text-center small mt-3 footer-note">
+          Hecho con Bootstrap 5 • RGB (0–255) → HEX • Sincronización completa
+        </div>
+
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS (opcional, aquí no es necesario pero lo dejamos) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Tu JS -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,192 @@
+/* =========================
+   THEME: Modern Light (Readable)
+   ========================= */
+
+:root{
+  --radius-xl: 22px;
+  --radius-lg: 16px;
+
+  --bg: #f6f7fb;
+  --card: rgba(255,255,255,.82);
+  --card-border: rgba(15, 23, 42, .08);
+
+  --text: #0f172a;      /* slate-900 */
+  --muted: #475569;     /* slate-600 */
+  --muted-2: #64748b;   /* slate-500 */
+
+  --shadow: 0 20px 60px rgba(2,6,23,.10);
+  --shadow-soft: 0 12px 30px rgba(2,6,23,.10);
+
+  --ring: rgba(37, 99, 235, .22);
+}
+
+*{ box-sizing: border-box; }
+
+body{
+  min-height: 100vh;
+  background:
+    radial-gradient(900px 500px at 12% 10%, rgba(99,102,241,.18), transparent 55%),
+    radial-gradient(900px 520px at 88% 18%, rgba(16,185,129,.14), transparent 55%),
+    radial-gradient(950px 600px at 50% 95%, rgba(59,130,246,.10), transparent 60%),
+    linear-gradient(180deg, var(--bg), #eef2ff 65%, #f8fafc);
+  color: var(--text);
+
+  /* Tipografía agradable y moderna (sin depender de descargas) */
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+
+/* Contenedor un poquito más equilibrado */
+.container{
+  max-width: 980px;
+}
+
+/* Card “glass” pero claro (más legible) */
+.card{
+  border: 1px solid var(--card-border) !important;
+  border-radius: var(--radius-xl) !important;
+  background: var(--card) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.card-body{
+  padding: 30px !important;
+}
+
+/* Encabezado */
+.app-title{
+  color: var(--text);
+  letter-spacing: .2px;
+  font-weight: 800;
+}
+
+.app-subtitle{
+  color: var(--muted);
+  margin-bottom: 1.25rem !important;
+}
+
+/* Labels y textos secundarios (NO forzamos a casi blanco como antes) */
+.text-secondary, .form-text{
+  color: var(--muted-2) !important;
+}
+
+/* Bloques RGB/HEX */
+.info-pill{
+  border-radius: 16px;
+  border: 1px solid rgba(15,23,42,.10);
+  background: rgba(248,250,252,.95);
+  padding: 10px 14px;
+  box-shadow: 0 10px 25px rgba(2,6,23,.08);
+}
+
+.info-pill .label{
+  color: var(--muted-2);
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+.info-pill .value{
+  color: var(--text);
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: .2px;
+}
+
+/* Vista previa del color */
+.preview-wrapper{
+  display: grid;
+  place-items: center;
+}
+
+.color-preview{
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  border: 1px solid rgba(15,23,42,.10);
+  box-shadow: var(--shadow-soft);
+  background: rgb(0,0,0);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Brillo sutil (no molesta) */
+.color-preview::after{
+  content:"";
+  position:absolute;
+  inset:-35% -35%;
+  background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.35), transparent 55%);
+  transform: rotate(12deg);
+  pointer-events:none;
+}
+
+/* Inputs numéricos RGB */
+.rgb-input{
+  width: 92px;
+  border-radius: 14px !important;
+  border: 1px solid rgba(15,23,42,.12) !important;
+  background: rgba(255,255,255,.9) !important;
+  color: var(--text) !important;
+}
+
+.rgb-input:focus{
+  box-shadow: 0 0 0 .22rem var(--ring) !important;
+  border-color: rgba(37,99,235,.35) !important;
+}
+
+/* Color picker */
+.form-control-color{
+  width: 54px !important;
+  height: 44px !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(15,23,42,.12) !important;
+  background: rgba(255,255,255,.9) !important;
+}
+
+/* Sliders */
+.form-range::-webkit-slider-runnable-track{
+  height: .55rem;
+  border-radius: 999px;
+  background: rgba(15,23,42,.12);
+}
+
+.form-range::-webkit-slider-thumb{
+  -webkit-appearance: none;
+  appearance: none;
+  margin-top: -6px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ffffff;
+  box-shadow: 0 10px 18px rgba(2,6,23,.18);
+  border: 1px solid rgba(15,23,42,.18);
+}
+
+/* Botones */
+.btn{
+  border-radius: 14px !important;
+}
+
+.btn-outline-secondary{
+  border-color: rgba(15,23,42,.18) !important;
+  color: var(--text) !important;
+  background: rgba(255,255,255,.75) !important;
+}
+
+.btn-outline-secondary:hover{
+  background: rgba(241,245,249,.95) !important;
+  border-color: rgba(15,23,42,.28) !important;
+}
+
+/* Badges */
+.badge{
+  border-radius: 999px;
+  padding: .45rem .7rem;
+  font-weight: 800;
+}
+
+/* Footer */
+.footer-note{
+  color: rgba(15,23,42,.60);
+}
